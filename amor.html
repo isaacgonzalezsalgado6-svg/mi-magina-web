@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Una carta para ti ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fce4ec, #f8dce5, #fff0f3);
+    font-family: Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #593b43;
+}
+
+.container {
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+}
+
+.intro {
+    margin-bottom: 30px;
+}
+
+.intro h1 {
+    font-size: 32px;
+    color: #a34e69;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    font-size: 16px;
+    color: #946b77;
+}
+
+.envelope {
+    width: 220px;
+    height: 145px;
+    background: #d88da4;
+    margin: 45px auto;
+    position: relative;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px #a34e6940;
+    transition: .5s;
+}
+
+.envelope::before {
+    content: "❤️";
+    position: absolute;
+    font-size: 35px;
+    top: 53px;
+    left: 91px;
+    z-index: 3;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 85px solid #bd6f89;
+    transform-origin: top;
+    transition: .7s;
+    z-index: 2;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open {
+    opacity: 0;
+    transform: translateY(30px);
+    pointer-events: none;
+}
+
+.open-text {
+    color: #a34e69;
+    font-size: 15px;
+    margin-top: -20px;
+}
+
+.letter {
+    display: none;
+    background: #fffaf5;
+    padding: 45px 35px;
+    border-radius: 8px;
+    text-align: left;
+    box-shadow: 0 15px 50px #9c526526;
+    border: 1px solid #f2d9df;
+    animation: appear 1s ease;
+    position: relative;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #a34e69;
+    font-size: 29px;
+    margin-bottom: 30px;
+}
+
+.letter p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+.signature {
+    text-align: right;
+    color: #a34e69;
+    font-size: 20px;
+    margin-top: 35px;
+    font-style: italic;
+}
+
+.date {
+    text-align: center;
+    color: #bd8997;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.heart {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:500px) {
+    .letter {
+        padding: 30px 22px;
+    }
+
+    .letter p {
+        font-size: 16px;
+    }
+
+    .intro h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="intro">
+        <h1>Para alguien especial ❤️</h1>
+        <p>Hay cosas que merecen escribirse...</p>
+    </div>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+    </div>
+
+    <div class="open-text" id="openText">
+        Toca el sobre para abrir tu carta
+    </div>
+
+    <div class="letter" id="letter">
+
+        <div class="date">Una carta escrita especialmente para ti</div>
+
+        <h2>Querida [SU NOMBRE] ❤️</h2>
+
+        <p>
+Querías que te escribiera una carta, y aquí está.
+
+Recuerdo aquel día en que nos conocimos, o como tú lo llamaste, nuestro lindo clic.
+
+[ESCRIBE AQUÍ TU CARTA]
+
+        </p>
+
+        <p>
+[CONTINÚA AQUÍ CON TODO LO QUE QUIERAS DECIRLE.]
+
+        </p>
+
+        <p>
+Y si algo quiero que tengas presente, es que me encanta coincidir contigo y descubrir poco a poco todo lo bonito que hay en ti.
+        </p>
+
+        <div class="signature">
+            Con mucho cariño,<br>
+            [TU NOMBRE] ❤️
+        </div>
+
+        <div class="heart">♡</div>
+
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+
+    document.getElementById("envelope")
+    .classList.add("open");
+
+    document.getElementById("openText")
+    .style.display = "none";
+
+    setTimeout(() => {
+        document.getElementById("letter")
+        .classList.add("show");
+
+        document.querySelector(".intro").style.display = "none";
+
+    }, 500);
+
+}
+
+</script>
+
+</body>
+</html>
